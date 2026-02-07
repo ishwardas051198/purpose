@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Lavi ❤️</title>
+
+<style>
+
+
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff5f9e, #ff2d55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+  }
+
+  /* BIG & FAST FLOATING HEARTS */
+  .heart {
+    position: absolute;
+    font-size: 32px;
+    animation: floatUpFast linear infinite;
+    opacity: 0.9;
+  }
+
+  @keyframes floatUpFast {
+    from {
+      transform: translateY(100vh) scale(0.8);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(-20vh) scale(1.4);
+      opacity: 0;
+    }
+  }
+
+  .card {
+    width: 360px;
+    padding: 35px 25px;
+    background: linear-gradient(180deg, #ff8fb3, #ff5c8a);
+    border-radius: 28px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+    position: relative;
+    z-index: 2;
+    overflow: hidden; /* 🔒 keeps poppers inside */
+  }
+
+  .circle-img {
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+    margin-bottom: 15px;
+  }
+
+  p {
+    font-size: 15.5px;
+    line-height: 1.6;
+  }
+
+  .buttons {
+    margin-top: 25px;
+    height: 120px;
+    position: relative;
+  }
+
+  button {
+    border: none;
+    padding: 12px 26px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  #yes {
+    background: white;
+    color: #ff4d6d;
+    font-weight: bold;
+  }
+
+  /* NO button centered initially */
+  #no {
+    background: #1f1f1f;
+    color: white;
+    position: absolute;
+    left: 50%;
+    top: 50px;
+    transform: translateX(-50%);
+  }
+
+  .success {
+    display: none;
+  }
+
+  /* 🎉 Celebration Header */
+  .celebration {
+    position: relative;
+    margin-bottom: 15px;
+  }
+
+  .popper {
+    position: absolute;
+    top: 0;
+    font-size: 28px;
+  }
+
+  .popper.left {
+    left: 0;
+  }
+
+  .popper.right {
+    right: 0;
+  }
+
+  /* ✨ Word-by-word animation */
+  .congrats span {
+    opacity: 0;
+    display: inline-block;
+    animation: revealWord 0.6s forwards;
+  }
+
+  @keyframes revealWord {
+    from {
+      transform: translateY(10px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  .congrats .cong {
+  color: #ffe066; /* golden */
+  text-shadow: 0 0 8px #ffb703, 0 0 16px #ff9f1c;
+}
+.congrats .name {
+  color: #ffb3ff; /* soft pink-purple */
+  text-shadow: 0 0 10px #ff80df, 0 0 20px #ff4dd2;
+}
+.love-text {
+  margin-top: 14px;
+  font-size: 22px;
+  font-weight: 600;
+  color: #fff0f6;
+  text-shadow: 0 0 10px rgba(255,255,255,0.5);
+  animation: loveFade 2s ease forwards;
+  opacity: 0;
+}
+
+@keyframes loveFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="chaand-si-mehbooba.mp3" type="audio/mpeg">
+</audio>
+
+<!-- FIRST PAGE -->
+<div class="card" id="firstCard">
+  <img src="first.jpg" class="circle-img">
+
+  <h2>Hey Lavi 💖</h2>
+
+  <p>
+    Every smile of yours feels like home.  
+    Every moment with you feels like magic.  
+    And today… I have one important question.
+    <br><br>
+    <b>Will you be mine forever? ❤️</b>
+  </p>
+
+  <div class="buttons">
+    <button id="yes">Yes ❤️</button>
+    <button id="no">No 💔</button>
+  </div>
+</div>
+
+<!-- SECOND PAGE -->
+<div class="card success" id="successCard">
+  <div class="celebration">
+    <span class="popper left">🎉</span>
+
+    <h2 class="congrats">
+      <span class="cong" style="animation-delay:0s">Congratulations</span>
+      <span class="name" style="animation-delay:0.6s">Lavi</span>
+      <span style="animation-delay:1.2s">❤️</span>
+    </h2>
+    
+
+    <span class="popper right">🎉</span>
+  </div>
+
+  <img src="second.jpg" class="circle-img">
+  <div class="love-text">I love you ❤️</div>
+
+  <p>
+    You are officially, proudly, and forever  
+    <br><br>
+    💖 The Propose Day Partner of 💖  
+    <br><br>
+    <b style="font-size:22px;">Ishu ❤️</b>
+    <br><br>
+    I choose you today,  
+    I’ll choose you tomorrow,  
+    and I’ll keep choosing you — always.
+    <br><br>
+    <b>Happy Propose Day 💍💕</b>
+  </p>
+</div>
+
+<script>
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+  const firstCard = document.getElementById("firstCard");
+  const successCard = document.getElementById("successCard");
+  const music = document.getElementById("bgMusic");
+
+  // Fast NO button
+  noBtn.addEventListener("mouseenter", () => {
+    noBtn.style.left = Math.random() * 260 + "px";
+    noBtn.style.top = Math.random() * 90 + "px";
+  });
+
+  // YES clicked
+  yesBtn.addEventListener("click", () => {
+    music.play().catch(() => {});
+    firstCard.style.display = "none";
+    successCard.style.display = "block";
+    startHearts();
+  });
+
+  function startHearts() {
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (1.8 + Math.random() * 1.5) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 4000);
+    }, 150);
+  }
+</script>
+
+</body>
+</html>
